@@ -1,133 +1,238 @@
-# CareSync - Healthcare Appointment System
+# 🏥 CareSync – Healthcare Appointment Management System
 
-CareSync is a full-stack Healthcare Appointment Booking System built using a React (Vite + MUI) frontend and a Python Flask backend, supporting MySQL or SQLite databases. It manages appointment bookings across 3 roles: Patients, Doctors, and System Administrators.
+CareSync is a modern full-stack Healthcare Appointment Management System designed to streamline interactions between patients, doctors, and administrators. The platform enables secure appointment scheduling, doctor management, patient record handling, and administrative oversight through an intuitive web interface.
+
+Built using **React (Vite + Material UI)** for the frontend and **Python Flask** for the backend, CareSync supports both **MySQL** and **SQLite** databases, making it suitable for development, academic projects, and healthcare management demonstrations.
 
 ---
 
-## 🏗️ Folder Structure
+## ✨ Features
+
+### 👨‍⚕️ Doctor Module
+
+* Secure doctor authentication
+* Manage appointment schedules
+* View patient appointment requests
+* Update appointment status
+* Access patient information
+
+### 🧑‍🤝‍🧑 Patient Module
+
+* User registration and login
+* Search available doctors
+* Book appointments online
+* View appointment history
+* Manage personal profile information
+
+### 👨‍💼 Administrator Module
+
+* Manage doctors and patients
+* Monitor appointment activities
+* System-wide user management
+* Database administration and reporting
+
+### 🔒 Security Features
+
+* JWT-based authentication
+* Role-Based Access Control (RBAC)
+* Secure password storage
+* Protected API endpoints
+* Environment-based configuration
+
+---
+
+## 🛠️ Technology Stack
+
+### Frontend
+
+* React.js
+* Vite
+* Material UI (MUI)
+* React Router
+* Axios
+
+### Backend
+
+* Python Flask
+* SQLAlchemy ORM
+* JWT Authentication
+* Flask Blueprints
+
+### Database
+
+* MySQL
+* SQLite
+
+### DevOps & Deployment
+
+* Docker
+* Docker Compose
+* Git & GitHub
+
+---
+
+## 📂 Project Structure
 
 ```text
 healthcare-appointment-system/
 │
 ├── backend/
 │   ├── app/
-│   │   ├── config/      # Environment settings
-│   │   ├── middleware/  # JWT & RBAC guards
-│   │   ├── models/      # SQLAlchemy ORM models
-│   │   ├── routes/      # Blueprints (auth, doctors, patients, appointments, admin)
-│   │   ├── services/    # Business services (email, files)
-│   │   └── utils/       # Validators, logs audit
-│   ├── app.py           # Application entry point
-│   ├── requirements.txt # Python packages
-│   └── Dockerfile       # Backend container definition
+│   │   ├── config/
+│   │   ├── middleware/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── services/
+│   │   └── utils/
+│   │
+│   ├── app.py
+│   ├── requirements.txt
+│   └── Dockerfile
 │
 ├── database/
-│   ├── schema.sql       # MySQL schema
-│   └── seed.sql         # Sample database seeds
+│   ├── schema.sql
+│   └── seed.sql
 │
 ├── frontend/
+│   ├── src/
 │   ├── package.json
-│   ├── index.html
 │   ├── vite.config.js
-│   └── src/
-│       ├── components/  # Shared layouts, tables, cards
-│       ├── context/     # Auth state context
-│       ├── pages/       # Patient, Doctor, and Admin page views
-│       ├── routes/      # App routing guards
-│       └── theme/       # Custom MUI Theme
+│   └── index.html
 │
-└── docker-compose.yml   # Multi-container orchestrator
+├── docker-compose.yml
+├── .gitignore
+└── README.md
 ```
 
 ---
 
-## 🚀 Getting Started
+## 🚀 Installation & Setup
 
 ### Prerequisites
-- Python 3.10+
-- Node.js 18+ & npm 9+
-- MySQL Server (optional — defaults to SQLite if `USE_SQLITE=true` in `backend/.env`)
+
+* Python 3.10+
+* Node.js 18+
+* npm 9+
+* MySQL (Optional)
+* Docker (Optional)
 
 ---
 
-### Method A: Manual Setup (Easiest for Local Dev)
+## Backend Setup
 
-#### 1. Setup Backend
-1. Open a terminal and navigate to the backend directory:
-   ```bash
-   cd backend
-   ```
-2. Create and activate a Python virtual environment:
-   ```bash
-   python -m venv venv
-   # On Windows (PowerShell):
-   .\venv\Scripts\Activate.ps1
-   # On Linux/macOS:
-   source venv/bin/activate
-   ```
-3. Install Python dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-4. Verify or modify the `backend/.env` file. By default, it runs with an in-memory/local **SQLite database** (`USE_SQLITE=true`) so you don't need MySQL running.
-5. Start the backend server:
-   ```bash
-   python app.py
-   ```
-   The backend API will run at `http://localhost:5000` and automatically create/seed `healthcare.db`.
+```bash
+cd backend
+
+python -m venv venv
+
+# Windows
+venv\Scripts\activate
+
+# Linux/macOS
+source venv/bin/activate
+
+pip install -r requirements.txt
+
+python app.py
+```
+
+Backend Server:
+
+```text
+http://localhost:5000
+```
 
 ---
 
-#### 2. Setup Frontend
-1. Open a second terminal window and navigate to the frontend directory:
-   ```bash
-   cd frontend
-   ```
-2. Set path variables if `npm` is not in your current system path (specifically for Windows environments where node is located in Program Files):
-   ```powershell
-   # In PowerShell, you can temporarily append it to PATH:
-   $env:PATH += ";C:\Program Files\nodejs"
-   ```
-3. Install dependencies:
-   ```bash
-   npm install
-   ```
-4. Start the frontend developer server:
-   ```bash
-   npm run dev
-   ```
-   The frontend UI will run at `http://localhost:5173`. Open it in your browser!
+## Frontend Setup
+
+```bash
+cd frontend
+
+npm install
+
+npm run dev
+```
+
+Frontend Server:
+
+```text
+http://localhost:5173
+```
 
 ---
 
-### Method B: Docker Compose Setup (Production Ready)
+## 🐳 Docker Deployment
 
-If you have Docker Desktop running:
-1. From the project root, build and run the services:
-   ```bash
-   docker-compose up --build
-   ```
-2. This starts:
-   - **MySQL** on port `3306` (automatically runs schema & seeds).
-   - **Flask API** on port `5000`.
+Run the entire application using Docker Compose:
 
----
+```bash
+docker-compose up --build
+```
 
-## 🔑 Default Login Credentials
+Services:
 
-All seeded account passwords are set to simple development keys for testing:
-
-| Role | Username / Email | Password |
-|------|------------------|----------|
-| **System Administrator** | `admin@healthcare.com` | `admin123` |
-| **Cardiology Doctor** | `sarah.johnson@healthcare.com` | `doctor123` |
-| **Dermatology Doctor** | `michael.chen@healthcare.com` | `doctor123` |
-| **Patient Account** | `alice.brown@email.com` | `patient123` |
-| **Patient Account** | `bob.martinez@email.com` | `patient123` |
+| Service        | Port |
+| -------------- | ---- |
+| Frontend       | 5173 |
+| Backend API    | 5000 |
+| MySQL Database | 3306 |
 
 ---
 
-## 📑 API Specifications & Swagger Documentation
+## 🔑 Demo Credentials
 
-Once the backend is running, verify Swagger API documentation at:
-🔗 `http://localhost:5000/api/docs/`
+| Role          | Email                                                               | Password   |
+| ------------- | ------------------------------------------------------------------- | ---------- |
+| Administrator | [admin@healthcare.com](mailto:admin@healthcare.com)                 | admin123   |
+| Doctor        | [sarah.johnson@healthcare.com](mailto:sarah.johnson@healthcare.com) | doctor123  |
+| Doctor        | [michael.chen@healthcare.com](mailto:michael.chen@healthcare.com)   | doctor123  |
+| Patient       | [alice.brown@email.com](mailto:alice.brown@email.com)               | patient123 |
+| Patient       | [bob.martinez@email.com](mailto:bob.martinez@email.com)             | patient123 |
+
+---
+
+## 📖 API Documentation
+
+After starting the backend server, Swagger API documentation can be accessed at:
+
+```text
+http://localhost:5000/api/docs/
+```
+
+---
+
+## 📸 Screenshots
+
+Add screenshots of:
+
+* Login Page
+* Patient Dashboard
+* Doctor Dashboard
+* Appointment Booking Page
+* Admin Dashboard
+
+---
+
+## 🎯 Future Enhancements
+
+* Email Notifications
+* SMS Appointment Reminders
+* Video Consultation Integration
+* Online Payment Gateway
+* Medical Report Uploads
+* AI-based Appointment Recommendations
+
+---
+
+## 👨‍💻 Author
+
+**Snehamsa Shetty**
+
+GitHub: https://github.com/hamsa1432
+
+---
+
+## 📄 License
+
+This project is developed for educational and academic purposes. Feel free to use and modify it for learning and research.
