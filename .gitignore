@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+venv/
+env/
+.venv/
+
+# Environment Variables
+.env
+.env.*
+
+# Flask
+instance/
+*.sqlite3
+
+# Uploads (optional - ignore user uploaded files)
+uploads/*
+!uploads/.gitkeep
+
+# Node.js
+node_modules/
+frontend/node_modules/
+
+# Vite Build Output
+dist/
+frontend/dist/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
+.history/
+
+# PyCharm
+.idea/
+
+# Docker
+*.tar
+
+# Coverage & Testing
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Package lock files (optional)
+# package-lock.json
+# yarn.lock

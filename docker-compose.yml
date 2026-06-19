@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  # MySQL Database Service
+  db:
+    image: mysql:8.0
+    container_name: healthcare_db
+    restart: always
+    environment:
+      MYSQL_DATABASE: healthcare_appointment_system
+      MYSQL_ROOT_PASSWORD: your_mysql_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/1_schema.sql
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/2_seed.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Flask Backend API Service
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: healthcare_backend
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_APP=app.py
+      - FLASK_ENV=development
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_NAME=healthcare_appointment_system
+      - DB_USER=root
+      - DB_PASSWORD=your_mysql_password
+      - USE_SQLITE=false
+      - JWT_SECRET_KEY=jwt-super-secret-key-change-in-production
+      - SECRET_KEY=your-super-secret-key-change-in-production
+    volumes:
+      - ./backend:/app
+      - uploads_volume:/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  mysql_data:
+  uploads_volume:
